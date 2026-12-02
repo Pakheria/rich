@@ -28,6 +28,13 @@ def test_restore_cursor(live_render):
     assert str(live_render.restore_cursor()) == "\r\x1b[1A\x1b[2K\x1b[1A\x1b[2K"
 
 
+def test_last_render_height(live_render):
+    assert live_render.last_render_height == 0
+    live_render.set_renderable("foo\nbar\nbaz")
+    Console().print(live_render)
+    assert live_render.last_render_height == 3
+
+
 def test_rich_console(live_render):
     options = ConsoleOptions(
         ConsoleDimensions(80, 25),
